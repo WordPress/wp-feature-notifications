@@ -7,7 +7,7 @@ use WP\Notifications\Model;
 use WP_Error;
 
 /**
- * Database repository placeholder; persistence queries are not implemented yet.
+ * Database repository; some persistence queries are not implemented yet.
  */
 class Wpdb_Notification_Repository extends Abstract_Notification_Repository {
 
@@ -76,10 +76,23 @@ class Wpdb_Notification_Repository extends Abstract_Notification_Repository {
 
 	/**
 	 * {@inheritDoc}
+	 *
+	 * Only the user's queue row is removed, the message itself can still
+	 * belong to other users.
 	 */
 	public function remove( int $message_id, int $user_id ): bool {
-		// TODO: Implement query.
-		return false;
+		global $wpdb;
+
+		$deleted = $wpdb->delete(
+			$wpdb->prefix . 'notifications_queue',
+			array(
+				'message_id' => $message_id,
+				'user_id'    => $user_id,
+			),
+			array( '%d', '%d' )
+		);
+
+		return ! empty( $deleted );
 	}
 
 	/**
