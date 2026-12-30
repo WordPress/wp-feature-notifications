@@ -104,10 +104,20 @@ final class Channel_Registry {
 			return false;
 		}
 
-		if ( ! $channel ) {
-			$parsed = wp_parse_args( $args );
+		$parsed = $channel ? array() : wp_parse_args( $args );
+		$title  = $channel ? $channel->get_title() : ( $parsed['title'] ?? null );
 
-			$title       = array_key_exists( 'title', $parsed ) ? $parsed['title'] : '';
+		if ( ! is_string( $title ) || '' === trim( $title ) ) {
+			_doing_it_wrong(
+				__METHOD__,
+				/* translators: %s: Channel name. */
+				sprintf( __( 'Channel "%s" must have a non-empty string title.' ), $name ),
+				'1.0.0'
+			);
+			return false;
+		}
+
+		if ( ! $channel ) {
 			$context     = array_key_exists( 'context', $parsed ) ? $parsed['context'] : null;
 			$description = array_key_exists( 'description', $parsed ) ? $parsed['description'] : null;
 			$icon        = array_key_exists( 'icon', $parsed ) ? $parsed['icon'] : null;
