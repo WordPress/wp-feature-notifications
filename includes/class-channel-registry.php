@@ -111,7 +111,7 @@ final class Channel_Registry {
 			_doing_it_wrong(
 				__METHOD__,
 				/* translators: %s: Channel name. */
-				sprintf( __( 'Channel "%s" must have a non-empty string title.' ), $name ),
+				sprintf( __( 'Channel "%s" must have a non-empty string title.', 'wp-feature-notifications' ), $name ),
 				'1.0.0'
 			);
 			return false;
