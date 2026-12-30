@@ -69,7 +69,7 @@ final class Channel_Registry {
 		if ( ! is_string( $name ) ) {
 			_doing_it_wrong(
 				__METHOD__,
-				__( 'Channel names must be strings.' ),
+				__( 'Channel names must be strings.', 'wp-feature-notifications' ),
 				'1.0.0'
 			);
 			return false;
@@ -78,7 +78,7 @@ final class Channel_Registry {
 		if ( preg_match( '/[A-Z]+/', $name ) ) {
 			_doing_it_wrong(
 				__METHOD__,
-				__( 'Channel names must not contain uppercase characters.' ),
+				__( 'Channel names must not contain uppercase characters.', 'wp-feature-notifications' ),
 				'1.0.0'
 			);
 			return false;
@@ -88,7 +88,7 @@ final class Channel_Registry {
 		if ( ! preg_match( $name_matcher, $name ) ) {
 			_doing_it_wrong(
 				__METHOD__,
-				__( 'Channel names must contain a namespace prefix. Example: my-plugin/my-channel' ),
+				__( 'Channel names must contain a namespace prefix. Example: my-plugin/my-channel', 'wp-feature-notifications' ),
 				'1.0.0'
 			);
 			return false;
@@ -98,7 +98,7 @@ final class Channel_Registry {
 			_doing_it_wrong(
 				__METHOD__,
 				/* translators: %s: Channel name. */
-				sprintf( __( 'Channel "%s" is already registered.' ), $name ),
+				sprintf( __( 'Channel "%s" is already registered.', 'wp-feature-notifications' ), $name ),
 				'1.0.0'
 			);
 			return false;
@@ -136,7 +136,7 @@ final class Channel_Registry {
 			_doing_it_wrong(
 				__METHOD__,
 				/* translators: %s: Channel name. */
-				sprintf( __( 'Channel "%s" is not registered.' ), $name ),
+				sprintf( __( 'Channel "%s" is not registered.', 'wp-feature-notifications' ), $name ),
 				'1.0.0'
 			);
 			return false;

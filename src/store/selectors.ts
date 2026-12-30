@@ -82,5 +82,5 @@ export const findNotice = (
 			return found;
 		}
 	}
-	return __( 'nothing was found' );
+	return __( 'nothing was found', 'wp-feature-notifications' );
 };

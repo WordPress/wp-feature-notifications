@@ -24,8 +24,8 @@ type Props = {
 export default function NoticeActions( { action, context, onDismiss }: Props ) {
 	const {
 		acceptLink = '#',
-		acceptMessage = __( 'Accept' ),
-		dismissLabel = __( 'Dismiss' ),
+		acceptMessage = __( 'Accept', 'wp-feature-notifications' ),
+		dismissLabel = __( 'Dismiss', 'wp-feature-notifications' ),
 		dismissible = false,
 	} = action;
 

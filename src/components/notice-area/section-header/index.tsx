@@ -34,7 +34,7 @@ export default function NoticeAreaSectionHeader( {
 				onClick={ () => clearNotificationsDrawer( context ) }
 				icon={ check }
 				isSmall={ true }
-				text={ __( 'Mark all as read' ) }
+				text={ __( 'Mark all as read', 'wp-feature-notifications' ) }
 			/>
 		</header>
 	) : (
