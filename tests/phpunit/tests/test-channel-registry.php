@@ -95,6 +95,47 @@ class Test_Channel_Registry extends WP_UnitTestCase_Base {
 	}
 
 	/**
+	 * Should reject channels without a valid title.
+	 *
+	 * @dataProvider data_invalid_titles
+	 *
+	 * @expectedIncorrectUsage WP\Notifications\Channel_Registry::register
+	 *
+	 * @param array $args Channel arguments.
+	 */
+	public function test_register_channel_with_invalid_title( $args ) {
+		$result = $this->registry->register( 'core/test', $args );
+		$this->assertFalse( $result );
+		$this->assertFalse( $this->registry->is_registered( 'core/test' ) );
+	}
+
+	/**
+	 * Data provider.
+	 *
+	 * @return array[]
+	 */
+	public function data_invalid_titles() {
+		return array(
+			'missing title'    => array( array() ),
+			'null title'       => array( array( 'title' => null ) ),
+			'empty title'      => array( array( 'title' => '' ) ),
+			'whitespace title' => array( array( 'title' => '  ' ) ),
+			'non-string title' => array( array( 'title' => array( 'Test Channel' ) ) ),
+		);
+	}
+
+	/**
+	 * Should reject a Channel instance without a title.
+	 *
+	 * @expectedIncorrectUsage WP\Notifications\Channel_Registry::register
+	 */
+	public function test_register_channel_instance_without_title() {
+		$result = $this->registry->register( new Model\Channel( 'core/test' ) );
+		$this->assertFalse( $result );
+		$this->assertFalse( $this->registry->is_registered( 'core/test' ) );
+	}
+
+	/**
 	 * Should accept a Channel instance.
 	 */
 	public function test_register_channel_instance() {
