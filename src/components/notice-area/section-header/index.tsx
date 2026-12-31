@@ -1,5 +1,5 @@
 import { Button } from '@wordpress/components';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { check } from '@wordpress/icons';
 
 import { clearNotificationsDrawer } from '../../../utils';
@@ -28,18 +28,29 @@ export default function NoticeAreaSectionHeader( {
 }: Props ) {
 	return isMain ? (
 		<header>
-			<h2>{ unreadCount } new notifications</h2>
+			<h2>
+				{ sprintf(
+					/* translators: %d: number of unread notifications. */
+					_n(
+						'%d new notification',
+						'%d new notifications',
+						unreadCount,
+						'wp-feature-notifications'
+					),
+					unreadCount
+				) }
+			</h2>
 			<Button
 				className="wp-notifications-action mark-as-read button-link"
 				onClick={ () => clearNotificationsDrawer( context ) }
 				icon={ check }
 				isSmall={ true }
-				text={ __( 'Mark all as read' ) }
+				text={ __( 'Mark all as read', 'wp-feature-notifications' ) }
 			/>
 		</header>
 	) : (
 		<header>
-			<h2>Older notifications</h2>
+			<h2>{ __( 'Older notifications', 'wp-feature-notifications' ) }</h2>
 		</header>
 	);
 }

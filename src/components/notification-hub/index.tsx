@@ -41,7 +41,10 @@ export default function NotificationHub( { initialActive = false }: Props ) {
 		registerShortcut( {
 			name: 'wp-feature-notifications/close-drawer',
 			category: 'wp-feature-notifications',
-			description: __( 'Close the Notification drawer' ),
+			description: __(
+				'Close the Notification drawer',
+				'wp-feature-notifications'
+			),
 			keyCombination: {
 				character: 'Escape',
 			},

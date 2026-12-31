@@ -53,7 +53,7 @@ export default function Drawer( { focus, blur, drawRef }: Props ) {
 			>
 				<div className={ 'hub-wrapper' }>
 					<h2 className={ 'screen-reader-text' }>
-						{ __( 'Notifications' ) }
+						{ __( 'Notifications', 'wp-feature-notifications' ) }
 					</h2>
 					<NoticesArea context={ 'adminbar' } />
 				</div>

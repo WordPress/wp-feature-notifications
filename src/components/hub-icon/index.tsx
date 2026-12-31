@@ -55,7 +55,7 @@ export default function HubIcon( {
 				aria-hidden="true"
 			></span>
 			<span className="ab-label screen-reader-text">
-				{ __( 'Notifications' ) }
+				{ __( 'Notifications', 'wp-feature-notifications' ) }
 			</span>
 			<UnreadDot isActive={ hasUnread } />
 		</button>

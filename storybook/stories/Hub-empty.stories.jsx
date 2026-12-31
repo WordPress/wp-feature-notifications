@@ -51,5 +51,5 @@ export const Empty = Template.bind( {} );
 
 Empty.args = {
 	size: 96,
-	message: __( 'empty' ),
+	message: __( 'empty', 'wp-feature-notifications' ),
 };

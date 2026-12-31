@@ -46,7 +46,12 @@ export default function NoticesArea( {
 	if ( context === defaultContext ) {
 		/** Returns the empty notice banner whenever the number of notices is 0 */
 		if ( ! notifications?.length ) {
-			return <NoticeEmpty size={ 96 } message={ __( 'empty' ) } />;
+			return (
+				<NoticeEmpty
+					size={ 96 }
+					message={ __( 'empty', 'wp-feature-notifications' ) }
+				/>
+			);
 		}
 
 		/** split the notifications by date */

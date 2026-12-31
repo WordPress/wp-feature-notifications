@@ -96,6 +96,7 @@ function enqueue_admin_assets() {
 	/* Load scripts */
 	$asset = include WP_FEATURE_NOTIFICATION_PLUGIN_DIR . '/build/wp-notifications.asset.php';
 	wp_register_script( 'wp_notifications', WP_FEATURE_NOTIFICATION_PLUGIN_DIR_URL . '/build/wp-notifications.js', $asset['dependencies'], WP_FEATURE_NOTIFICATION_PLUGIN_VERSION, true );
+	wp_set_script_translations( 'wp_notifications', 'wp-feature-notifications' );
 	wp_enqueue_script( 'wp_notifications' );
 }
 

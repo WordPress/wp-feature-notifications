@@ -17,7 +17,10 @@ export default function NoticeAreaFooter() {
 					'wp-notification-action wp-notification-action-markread button-link'
 				}
 				icon={ cog }
-				text={ __( 'Configure notification settings' ) }
+				text={ __(
+					'Configure notification settings',
+					'wp-feature-notifications'
+				) }
 			/>
 		</footer>
 	);
